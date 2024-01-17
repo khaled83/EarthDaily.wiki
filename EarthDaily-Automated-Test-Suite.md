@@ -4,8 +4,10 @@ A walkthrough the automated test suite for EarthDaily catalog and product proces
 
 # Architecture
 
-Below is one possible variation of the system architecture:
+Below is our system architecture:
 ![Excalidraw EarthDaily Architecture Backaround](https://github.com/khaled83/EarthDaily/assets/663821/69f22161-3f78-492b-a1e4-b8980739a6e0)
+
+**Note**: I made assumptions about the internals of our ingestion system, those are the components in gray.
 
 ## System Flow
 1. Clients or system components upload metadata and image files to inputs S3 bucket for processing
@@ -27,3 +29,17 @@ Now the catalog and product data are available when requested via the API (a que
 5. The functional E2E test Lambda executes every 15 minutes and does nothing if no input files are found in the S3 bucket
 6. When the E2E test Lambda finds input files, it sends an API call to get catalogs and products, and executes a sequence of assertions, expecting certain data produced by our system based on the nature of the metadata and images in the input files
 7. The Lambda publishes its logs and metrics to CloudWatch, which fires an alarm if any assertions fail for 3 data points in a row
+
+# Assertions
+## File Uploader Assertions
+1. [✔️] The JSON structure of metadata is semantically correct and contains the expected type
+
+## Functional E2E Assertions
+1. [✔️] The generated output catalog size matches the size of input sample catalog
+2. [✔️] The generated output catalog entries have the expected statuses (complete, ingesting, failed)
+3. [✔️] The generated output products size matches the size of complete catalog entries
+4. [✔️] Complete catalog entries generate processing or complete product entries
+5. [✔️] Incomplete catalog entries do not generate product entries
+6. [✔️] Generated product entries contain the expected image assets
+7. [✔️] Generated product entries contain the expected metadata assets
+8. [✔️] The time between the last modified timestamp of S3 bucket and the timestamp of the product generated is less than 3 minutes
