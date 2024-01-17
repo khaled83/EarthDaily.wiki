@@ -32,14 +32,14 @@ Now the catalog and product data are available when requested via the API (a que
 
 # Assertions
 ## File Uploader Assertions
-1. [✔️] The JSON structure of metadata is semantically correct and contains the expected type
+1. ☑️ The JSON structure of metadata is semantically correct and contains the expected type
 
 ## Functional E2E Assertions
-1. [✔️] The generated output catalog size matches the size of input sample catalog
-2. [✔️] The generated output catalog entries have the expected statuses (complete, ingesting, failed)
-3. [✔️] The generated output products size matches the size of complete catalog entries
-4. [✔️] Complete catalog entries generate processing or complete product entries
-5. [✔️] Incomplete catalog entries do not generate product entries
-6. [✔️] Generated product entries contain the expected image assets
-7. [✔️] Generated product entries contain the expected metadata assets
-8. [✔️] The time between the last modified timestamp of S3 bucket and the timestamp of the product generated is less than 3 minutes
+1. ☑️ The generated output catalog size matches the size of input sample catalog
+2. ☑️ The generated output catalog entries have the expected statuses (complete, ingesting, failed)
+3. ☑️ The generated output products size matches the size of complete catalog entries
+4. ☑️ Complete catalog entries generate processing or complete product entries
+5. ☑️ Incomplete catalog entries do not generate product entries
+6. ☑️ Generated product entries contain the expected image assets
+7. ☑️ Generated product entries contain the expected metadata assets
+8. ☑️ The time between the last modified timestamp of S3 bucket and the timestamp of the product generated is less than 3 minutes
