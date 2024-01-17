@@ -29,6 +29,7 @@ Now the catalog and product data are available when requested via the API (a que
 5. The functional E2E test Lambda executes every 15 minutes and does nothing if no input files are found in the S3 bucket
 6. When the E2E test Lambda finds input files, it sends an API call to get catalogs and products, and executes a sequence of assertions, expecting certain data produced by our system based on the nature of the metadata and images in the input files
 7. The Lambda publishes its logs and metrics to CloudWatch, which fires an alarm if any assertions fail for 3 data points in a row
+8. The Lambda cleans up the metadata JSON files from the inputs S3 bucket
 
 # Assertions
 ## File Uploader Assertions
@@ -43,3 +44,13 @@ Now the catalog and product data are available when requested via the API (a que
 6. ☑️ Generated product entries contain the expected image assets
 7. ☑️ Generated product entries contain the expected metadata assets
 8. ☑️ The time between the last modified timestamp of S3 bucket and the timestamp of the product generated is less than 3 minutes
+
+# Deployed Automated System
+The test suite was deployed on my personal AWS account with the following resources:
+1. S3 (assets): fixed sample files reused for running the test flow
+1. S3 (inputs): a bucket with the input files assumingely used by our system and also used by the functional E2E lambda for testing
+1. Lambda (Cron File Uploader): executes every hour using an EventBridge scheduler
+1. Lambda (Functional E2E Test): executes every 15 minutes using an EventBridge scheduler
+1. CloudWatch - Metric Filters: filters logs with %Error% to detect assertion errors
+1. CloudWatch - Alarm: alarms when the filter log metric is counted in 3 data points in a row
+1. SNS: sends an email notification when the alarm state is entered
