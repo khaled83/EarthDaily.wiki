@@ -54,3 +54,8 @@ The test suite was deployed on my personal AWS account with the following resour
 1. CloudWatch - Metric Filters: filters logs with %Error% to detect assertion errors
 1. CloudWatch - Alarm: alarms when the filter log metric is counted in 3 data points in a row
 1. SNS: sends an email notification when the alarm state is entered
+
+# Alternatives
+1. CodeBuild pipeline integration
+1. GitLab CD integration
+1. Continuous testing framework that integrates with AWS such as the tools mentioned in AWS white paper [Continuous Quality and Testing to Accelerate Application Development](https://pages.awscloud.com/rs/112-TZM-766/images/aws-marketplace-continuous-quality-and-testing-whitepaper.pdf)
